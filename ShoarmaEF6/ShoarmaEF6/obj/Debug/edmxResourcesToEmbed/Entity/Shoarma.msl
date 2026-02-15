@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="ShoarmaDatabaseModelStoreContainer" CdmEntityContainer="ShoarmaDatabaseEntities">
+    <EntitySetMapping Name="Bestelling">
+      <EntityTypeMapping TypeName="ShoarmaDatabaseModel.Bestelling">
+        <MappingFragment StoreEntitySet="Bestelling">
+          <ScalarProperty Name="Bestellingsnummer" ColumnName="Bestellingsnummer" />
+          <ScalarProperty Name="Klantnummer" ColumnName="Klantnummer" />
+          <ScalarProperty Name="Betaalstatus" ColumnName="Betaalstatus" />
+          <ScalarProperty Name="IsBezorgd" ColumnName="IsBezorgd" />
+          <ScalarProperty Name="BezorgPostcode" ColumnName="BezorgPostcode" />
+          <ScalarProperty Name="BezorgHuisnummer" ColumnName="BezorgHuisnummer" />
+          <ScalarProperty Name="BezorgWoonplaats" ColumnName="BezorgWoonplaats" />
+          <ScalarProperty Name="IsAfgerond" ColumnName="IsAfgerond" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BestellingProduct">
+      <EntityTypeMapping TypeName="ShoarmaDatabaseModel.BestellingProduct">
+        <MappingFragment StoreEntitySet="BestellingProduct">
+          <ScalarProperty Name="Bestellingsnummer" ColumnName="Bestellingsnummer" />
+          <ScalarProperty Name="Productnummer" ColumnName="Productnummer" />
+          <ScalarProperty Name="Aantal" ColumnName="Aantal" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Klant">
+      <EntityTypeMapping TypeName="ShoarmaDatabaseModel.Klant">
+        <MappingFragment StoreEntitySet="Klant">
+          <ScalarProperty Name="Klantnummer" ColumnName="Klantnummer" />
+          <ScalarProperty Name="Naam" ColumnName="Naam" />
+          <ScalarProperty Name="Postcode" ColumnName="Postcode" />
+          <ScalarProperty Name="Woonplaats" ColumnName="Woonplaats" />
+          <ScalarProperty Name="Emailadres" ColumnName="Emailadres" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Product">
+      <EntityTypeMapping TypeName="ShoarmaDatabaseModel.Product">
+        <MappingFragment StoreEntitySet="Product">
+          <ScalarProperty Name="Productnummer" ColumnName="Productnummer" />
+          <ScalarProperty Name="Naam" ColumnName="Naam" />
+          <ScalarProperty Name="Prijs" ColumnName="Prijs" />
+          <ScalarProperty Name="Omschrijving" ColumnName="Omschrijving" />
+          <ScalarProperty Name="Voorraad" ColumnName="Voorraad" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Restaurant">
+      <EntityTypeMapping TypeName="ShoarmaDatabaseModel.Restaurant">
+        <MappingFragment StoreEntitySet="Restaurant">
+          <ScalarProperty Name="RestaurantId" ColumnName="RestaurantId" />
+          <ScalarProperty Name="Naam" ColumnName="Naam" />
+          <ScalarProperty Name="Adres" ColumnName="Adres" />
+          <ScalarProperty Name="Openingstijd" ColumnName="Openingstijd" />
+          <ScalarProperty Name="Emailadres" ColumnName="Emailadres" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="RestaurantProduct" TypeName="ShoarmaDatabaseModel.RestaurantProduct" StoreEntitySet="RestaurantProduct">
+      <EndProperty Name="Product">
+        <ScalarProperty Name="Productnummer" ColumnName="Productnummer" />
+      </EndProperty>
+      <EndProperty Name="Restaurant">
+        <ScalarProperty Name="RestaurantId" ColumnName="RestaurantId" />
+      </EndProperty>
+    </AssociationSetMapping>
+  </EntityContainerMapping>
+</Mapping>

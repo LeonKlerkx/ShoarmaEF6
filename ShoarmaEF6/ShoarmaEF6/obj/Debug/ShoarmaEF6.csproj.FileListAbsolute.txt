@@ -1,0 +1,65 @@
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\ShoarmaEF6.exe.config
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\ShoarmaEF6.exe
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\ShoarmaEF6.pdb
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\EntityFramework.dll
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\EntityFramework.SqlServer.dll
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\EntityFramework.xml
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\EntityFramework.SqlServer.xml
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.csproj.AssemblyReference.cache
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.Properties.Resources.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.csproj.GenerateResource.cache
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.csproj.CoreCompileInputs.cache
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.csproj.CopyComplete
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.exe
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.pdb
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.FrmMainWindow.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmOverviewRestaurant.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmRestaurantEdit.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmOverviewProductPerRestaurant.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmAddProductAanRestaurant.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmOverviewProduct.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmProductEdit.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmOverviewBestelling.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmBestellingEdit.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmAddProductAanBestelling.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmOverviewProductPerBestelling.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmOverviewKlant.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmKlantEdit.resources
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\ShoarmaEF6.exe.manifest
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\ShoarmaEF6.application
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.TrustInfo.xml
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.exe.manifest
+G:\Applicaties\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.application
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.csproj.AssemblyReference.cache
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmAddProductAanBestelling.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmAddProductAanRestaurant.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmBestellingEdit.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmKlantEdit.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.FrmMainWindow.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.Properties.Resources.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmOverviewBestelling.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmOverviewKlant.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmOverviewProduct.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmOverviewProductPerBestelling.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmOverviewProductPerRestaurant.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmOverviewRestaurant.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmProductEdit.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.UI.FrmRestaurantEdit.resources
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.csproj.GenerateResource.cache
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.csproj.CoreCompileInputs.cache
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.TrustInfo.xml
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.exe
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.pdb
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.exe.config
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\ShoarmaEF6.exe.config
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\ShoarmaEF6.exe.manifest
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\ShoarmaEF6.application
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\ShoarmaEF6.exe
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\ShoarmaEF6.pdb
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\EntityFramework.dll
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\EntityFramework.SqlServer.dll
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\EntityFramework.xml
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\bin\Debug\EntityFramework.SqlServer.xml
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.exe.manifest
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.application
+G:\Applicaties MBO\ShoarmaEF\ShoarmaEF6\ShoarmaEF6\obj\Debug\ShoarmaEF6.csproj.Up2Date

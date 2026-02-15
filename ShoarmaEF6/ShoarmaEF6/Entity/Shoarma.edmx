@@ -1,0 +1,377 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ShoarmaDatabaseModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Bestelling">
+          <Key>
+            <PropertyRef Name="Bestellingsnummer" />
+          </Key>
+          <Property Name="Bestellingsnummer" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Klantnummer" Type="int" Nullable="false" />
+          <Property Name="Betaalstatus" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="IsBezorgd" Type="bit" Nullable="false" />
+          <Property Name="BezorgPostcode" Type="varchar" MaxLength="7" />
+          <Property Name="BezorgHuisnummer" Type="varchar" MaxLength="5" />
+          <Property Name="BezorgWoonplaats" Type="varchar" MaxLength="50" />
+          <Property Name="IsAfgerond" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BestellingProduct">
+          <Key>
+            <PropertyRef Name="Bestellingsnummer" />
+            <PropertyRef Name="Productnummer" />
+          </Key>
+          <Property Name="Bestellingsnummer" Type="int" Nullable="false" />
+          <Property Name="Productnummer" Type="int" Nullable="false" />
+          <Property Name="Aantal" Type="tinyint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Klant">
+          <Key>
+            <PropertyRef Name="Klantnummer" />
+          </Key>
+          <Property Name="Klantnummer" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Naam" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Postcode" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Woonplaats" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Emailadres" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="Productnummer" />
+          </Key>
+          <Property Name="Productnummer" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Naam" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Prijs" Type="decimal" Precision="4" Scale="2" Nullable="false" />
+          <Property Name="Omschrijving" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Voorraad" Type="smallint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Restaurant">
+          <Key>
+            <PropertyRef Name="RestaurantId" />
+          </Key>
+          <Property Name="RestaurantId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Naam" Type="varchar" MaxLength="35" Nullable="false" />
+          <Property Name="Adres" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Openingstijd" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="Emailadres" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RestaurantProduct">
+          <Key>
+            <PropertyRef Name="RestaurantId" />
+            <PropertyRef Name="Productnummer" />
+          </Key>
+          <Property Name="RestaurantId" Type="int" Nullable="false" />
+          <Property Name="Productnummer" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Bestelling_Klant">
+          <End Role="Klant" Type="Self.Klant" Multiplicity="1" />
+          <End Role="Bestelling" Type="Self.Bestelling" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Klant">
+              <PropertyRef Name="Klantnummer" />
+            </Principal>
+            <Dependent Role="Bestelling">
+              <PropertyRef Name="Klantnummer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BestellingProduct_Bestelling">
+          <End Role="Bestelling" Type="Self.Bestelling" Multiplicity="1" />
+          <End Role="BestellingProduct" Type="Self.BestellingProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bestelling">
+              <PropertyRef Name="Bestellingsnummer" />
+            </Principal>
+            <Dependent Role="BestellingProduct">
+              <PropertyRef Name="Bestellingsnummer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BestellingProduct_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="BestellingProduct" Type="Self.BestellingProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Productnummer" />
+            </Principal>
+            <Dependent Role="BestellingProduct">
+              <PropertyRef Name="Productnummer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RestaurantProduct_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="RestaurantProduct" Type="Self.RestaurantProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Productnummer" />
+            </Principal>
+            <Dependent Role="RestaurantProduct">
+              <PropertyRef Name="Productnummer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RestaurantProduct_Restaurant">
+          <End Role="Restaurant" Type="Self.Restaurant" Multiplicity="1" />
+          <End Role="RestaurantProduct" Type="Self.RestaurantProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Restaurant">
+              <PropertyRef Name="RestaurantId" />
+            </Principal>
+            <Dependent Role="RestaurantProduct">
+              <PropertyRef Name="RestaurantId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ShoarmaDatabaseModelStoreContainer">
+          <EntitySet Name="Bestelling" EntityType="Self.Bestelling" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BestellingProduct" EntityType="Self.BestellingProduct" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Klant" EntityType="Self.Klant" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Restaurant" EntityType="Self.Restaurant" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RestaurantProduct" EntityType="Self.RestaurantProduct" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Bestelling_Klant" Association="Self.FK_Bestelling_Klant">
+            <End Role="Klant" EntitySet="Klant" />
+            <End Role="Bestelling" EntitySet="Bestelling" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BestellingProduct_Bestelling" Association="Self.FK_BestellingProduct_Bestelling">
+            <End Role="Bestelling" EntitySet="Bestelling" />
+            <End Role="BestellingProduct" EntitySet="BestellingProduct" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BestellingProduct_Product" Association="Self.FK_BestellingProduct_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="BestellingProduct" EntitySet="BestellingProduct" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RestaurantProduct_Product" Association="Self.FK_RestaurantProduct_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="RestaurantProduct" EntitySet="RestaurantProduct" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RestaurantProduct_Restaurant" Association="Self.FK_RestaurantProduct_Restaurant">
+            <End Role="Restaurant" EntitySet="Restaurant" />
+            <End Role="RestaurantProduct" EntitySet="RestaurantProduct" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ShoarmaDatabaseModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Bestelling">
+          <Key>
+            <PropertyRef Name="Bestellingsnummer" />
+          </Key>
+          <Property Name="Bestellingsnummer" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Klantnummer" Type="Int32" Nullable="false" />
+          <Property Name="Betaalstatus" Type="String" MaxLength="7" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="IsBezorgd" Type="Boolean" Nullable="false" />
+          <Property Name="BezorgPostcode" Type="String" MaxLength="7" FixedLength="false" Unicode="false" />
+          <Property Name="BezorgHuisnummer" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="BezorgWoonplaats" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsAfgerond" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Klant" Relationship="Self.FK_Bestelling_Klant" FromRole="Bestelling" ToRole="Klant" />
+          <NavigationProperty Name="BestellingProduct" Relationship="Self.FK_BestellingProduct_Bestelling" FromRole="Bestelling" ToRole="BestellingProduct" />
+        </EntityType>
+        <EntityType Name="BestellingProduct">
+          <Key>
+            <PropertyRef Name="Bestellingsnummer" />
+            <PropertyRef Name="Productnummer" />
+          </Key>
+          <Property Name="Bestellingsnummer" Type="Int32" Nullable="false" />
+          <Property Name="Productnummer" Type="Int32" Nullable="false" />
+          <Property Name="Aantal" Type="Byte" Nullable="false" />
+          <NavigationProperty Name="Bestelling" Relationship="Self.FK_BestellingProduct_Bestelling" FromRole="BestellingProduct" ToRole="Bestelling" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_BestellingProduct_Product" FromRole="BestellingProduct" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="Klant">
+          <Key>
+            <PropertyRef Name="Klantnummer" />
+          </Key>
+          <Property Name="Klantnummer" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Naam" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Postcode" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Woonplaats" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Emailadres" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Bestelling" Relationship="Self.FK_Bestelling_Klant" FromRole="Klant" ToRole="Bestelling" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="Productnummer" />
+          </Key>
+          <Property Name="Productnummer" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Naam" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Prijs" Type="Decimal" Precision="4" Scale="2" Nullable="false" />
+          <Property Name="Omschrijving" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Voorraad" Type="Int16" Nullable="false" />
+          <NavigationProperty Name="BestellingProduct" Relationship="Self.FK_BestellingProduct_Product" FromRole="Product" ToRole="BestellingProduct" />
+          <NavigationProperty Name="Restaurant" Relationship="Self.RestaurantProduct" FromRole="Product" ToRole="Restaurant" />
+        </EntityType>
+        <EntityType Name="Restaurant">
+          <Key>
+            <PropertyRef Name="RestaurantId" />
+          </Key>
+          <Property Name="RestaurantId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Naam" Type="String" MaxLength="35" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Adres" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Openingstijd" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Emailadres" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Product" Relationship="Self.RestaurantProduct" FromRole="Restaurant" ToRole="Product" />
+        </EntityType>
+        <Association Name="FK_Bestelling_Klant">
+          <End Role="Klant" Type="Self.Klant" Multiplicity="1" />
+          <End Role="Bestelling" Type="Self.Bestelling" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Klant">
+              <PropertyRef Name="Klantnummer" />
+            </Principal>
+            <Dependent Role="Bestelling">
+              <PropertyRef Name="Klantnummer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BestellingProduct_Bestelling">
+          <End Role="Bestelling" Type="Self.Bestelling" Multiplicity="1" />
+          <End Role="BestellingProduct" Type="Self.BestellingProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bestelling">
+              <PropertyRef Name="Bestellingsnummer" />
+            </Principal>
+            <Dependent Role="BestellingProduct">
+              <PropertyRef Name="Bestellingsnummer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BestellingProduct_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="BestellingProduct" Type="Self.BestellingProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Productnummer" />
+            </Principal>
+            <Dependent Role="BestellingProduct">
+              <PropertyRef Name="Productnummer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RestaurantProduct">
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <End Role="Restaurant" Type="Self.Restaurant" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="ShoarmaDatabaseEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Bestelling" EntityType="Self.Bestelling" />
+          <EntitySet Name="BestellingProduct" EntityType="Self.BestellingProduct" />
+          <EntitySet Name="Klant" EntityType="Self.Klant" />
+          <EntitySet Name="Product" EntityType="Self.Product" />
+          <EntitySet Name="Restaurant" EntityType="Self.Restaurant" />
+          <AssociationSet Name="FK_Bestelling_Klant" Association="Self.FK_Bestelling_Klant">
+            <End Role="Klant" EntitySet="Klant" />
+            <End Role="Bestelling" EntitySet="Bestelling" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BestellingProduct_Bestelling" Association="Self.FK_BestellingProduct_Bestelling">
+            <End Role="Bestelling" EntitySet="Bestelling" />
+            <End Role="BestellingProduct" EntitySet="BestellingProduct" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BestellingProduct_Product" Association="Self.FK_BestellingProduct_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="BestellingProduct" EntitySet="BestellingProduct" />
+          </AssociationSet>
+          <AssociationSet Name="RestaurantProduct" Association="Self.RestaurantProduct">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="Restaurant" EntitySet="Restaurant" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ShoarmaDatabaseModelStoreContainer" CdmEntityContainer="ShoarmaDatabaseEntities">
+          <EntitySetMapping Name="Bestelling">
+            <EntityTypeMapping TypeName="ShoarmaDatabaseModel.Bestelling">
+              <MappingFragment StoreEntitySet="Bestelling">
+                <ScalarProperty Name="Bestellingsnummer" ColumnName="Bestellingsnummer" />
+                <ScalarProperty Name="Klantnummer" ColumnName="Klantnummer" />
+                <ScalarProperty Name="Betaalstatus" ColumnName="Betaalstatus" />
+                <ScalarProperty Name="IsBezorgd" ColumnName="IsBezorgd" />
+                <ScalarProperty Name="BezorgPostcode" ColumnName="BezorgPostcode" />
+                <ScalarProperty Name="BezorgHuisnummer" ColumnName="BezorgHuisnummer" />
+                <ScalarProperty Name="BezorgWoonplaats" ColumnName="BezorgWoonplaats" />
+                <ScalarProperty Name="IsAfgerond" ColumnName="IsAfgerond" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BestellingProduct">
+            <EntityTypeMapping TypeName="ShoarmaDatabaseModel.BestellingProduct">
+              <MappingFragment StoreEntitySet="BestellingProduct">
+                <ScalarProperty Name="Bestellingsnummer" ColumnName="Bestellingsnummer" />
+                <ScalarProperty Name="Productnummer" ColumnName="Productnummer" />
+                <ScalarProperty Name="Aantal" ColumnName="Aantal" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Klant">
+            <EntityTypeMapping TypeName="ShoarmaDatabaseModel.Klant">
+              <MappingFragment StoreEntitySet="Klant">
+                <ScalarProperty Name="Klantnummer" ColumnName="Klantnummer" />
+                <ScalarProperty Name="Naam" ColumnName="Naam" />
+                <ScalarProperty Name="Postcode" ColumnName="Postcode" />
+                <ScalarProperty Name="Woonplaats" ColumnName="Woonplaats" />
+                <ScalarProperty Name="Emailadres" ColumnName="Emailadres" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Product">
+            <EntityTypeMapping TypeName="ShoarmaDatabaseModel.Product">
+              <MappingFragment StoreEntitySet="Product">
+                <ScalarProperty Name="Productnummer" ColumnName="Productnummer" />
+                <ScalarProperty Name="Naam" ColumnName="Naam" />
+                <ScalarProperty Name="Prijs" ColumnName="Prijs" />
+                <ScalarProperty Name="Omschrijving" ColumnName="Omschrijving" />
+                <ScalarProperty Name="Voorraad" ColumnName="Voorraad" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Restaurant">
+            <EntityTypeMapping TypeName="ShoarmaDatabaseModel.Restaurant">
+              <MappingFragment StoreEntitySet="Restaurant">
+                <ScalarProperty Name="RestaurantId" ColumnName="RestaurantId" />
+                <ScalarProperty Name="Naam" ColumnName="Naam" />
+                <ScalarProperty Name="Adres" ColumnName="Adres" />
+                <ScalarProperty Name="Openingstijd" ColumnName="Openingstijd" />
+                <ScalarProperty Name="Emailadres" ColumnName="Emailadres" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="RestaurantProduct" TypeName="ShoarmaDatabaseModel.RestaurantProduct" StoreEntitySet="RestaurantProduct">
+            <EndProperty Name="Product">
+              <ScalarProperty Name="Productnummer" ColumnName="Productnummer" />
+            </EndProperty>
+            <EndProperty Name="Restaurant">
+              <ScalarProperty Name="RestaurantId" ColumnName="RestaurantId" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

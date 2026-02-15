@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ShoarmaDatabaseModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Bestelling">
+    <Key>
+      <PropertyRef Name="Bestellingsnummer" />
+    </Key>
+    <Property Name="Bestellingsnummer" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Klantnummer" Type="Int32" Nullable="false" />
+    <Property Name="Betaalstatus" Type="String" MaxLength="7" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="IsBezorgd" Type="Boolean" Nullable="false" />
+    <Property Name="BezorgPostcode" Type="String" MaxLength="7" FixedLength="false" Unicode="false" />
+    <Property Name="BezorgHuisnummer" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+    <Property Name="BezorgWoonplaats" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsAfgerond" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="Klant" Relationship="Self.FK_Bestelling_Klant" FromRole="Bestelling" ToRole="Klant" />
+    <NavigationProperty Name="BestellingProduct" Relationship="Self.FK_BestellingProduct_Bestelling" FromRole="Bestelling" ToRole="BestellingProduct" />
+  </EntityType>
+  <EntityType Name="BestellingProduct">
+    <Key>
+      <PropertyRef Name="Bestellingsnummer" />
+      <PropertyRef Name="Productnummer" />
+    </Key>
+    <Property Name="Bestellingsnummer" Type="Int32" Nullable="false" />
+    <Property Name="Productnummer" Type="Int32" Nullable="false" />
+    <Property Name="Aantal" Type="Byte" Nullable="false" />
+    <NavigationProperty Name="Bestelling" Relationship="Self.FK_BestellingProduct_Bestelling" FromRole="BestellingProduct" ToRole="Bestelling" />
+    <NavigationProperty Name="Product" Relationship="Self.FK_BestellingProduct_Product" FromRole="BestellingProduct" ToRole="Product" />
+  </EntityType>
+  <EntityType Name="Klant">
+    <Key>
+      <PropertyRef Name="Klantnummer" />
+    </Key>
+    <Property Name="Klantnummer" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Naam" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Postcode" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Woonplaats" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Emailadres" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="Bestelling" Relationship="Self.FK_Bestelling_Klant" FromRole="Klant" ToRole="Bestelling" />
+  </EntityType>
+  <EntityType Name="Product">
+    <Key>
+      <PropertyRef Name="Productnummer" />
+    </Key>
+    <Property Name="Productnummer" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Naam" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Prijs" Type="Decimal" Precision="4" Scale="2" Nullable="false" />
+    <Property Name="Omschrijving" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Voorraad" Type="Int16" Nullable="false" />
+    <NavigationProperty Name="BestellingProduct" Relationship="Self.FK_BestellingProduct_Product" FromRole="Product" ToRole="BestellingProduct" />
+    <NavigationProperty Name="Restaurant" Relationship="Self.RestaurantProduct" FromRole="Product" ToRole="Restaurant" />
+  </EntityType>
+  <EntityType Name="Restaurant">
+    <Key>
+      <PropertyRef Name="RestaurantId" />
+    </Key>
+    <Property Name="RestaurantId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Naam" Type="String" MaxLength="35" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Adres" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Openingstijd" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Emailadres" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="Product" Relationship="Self.RestaurantProduct" FromRole="Restaurant" ToRole="Product" />
+  </EntityType>
+  <Association Name="FK_Bestelling_Klant">
+    <End Role="Klant" Type="Self.Klant" Multiplicity="1" />
+    <End Role="Bestelling" Type="Self.Bestelling" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Klant">
+        <PropertyRef Name="Klantnummer" />
+      </Principal>
+      <Dependent Role="Bestelling">
+        <PropertyRef Name="Klantnummer" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_BestellingProduct_Bestelling">
+    <End Role="Bestelling" Type="Self.Bestelling" Multiplicity="1" />
+    <End Role="BestellingProduct" Type="Self.BestellingProduct" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Bestelling">
+        <PropertyRef Name="Bestellingsnummer" />
+      </Principal>
+      <Dependent Role="BestellingProduct">
+        <PropertyRef Name="Bestellingsnummer" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_BestellingProduct_Product">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="BestellingProduct" Type="Self.BestellingProduct" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="Productnummer" />
+      </Principal>
+      <Dependent Role="BestellingProduct">
+        <PropertyRef Name="Productnummer" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RestaurantProduct">
+    <End Role="Product" Type="Self.Product" Multiplicity="*" />
+    <End Role="Restaurant" Type="Self.Restaurant" Multiplicity="*" />
+  </Association>
+  <EntityContainer Name="ShoarmaDatabaseEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Bestelling" EntityType="Self.Bestelling" />
+    <EntitySet Name="BestellingProduct" EntityType="Self.BestellingProduct" />
+    <EntitySet Name="Klant" EntityType="Self.Klant" />
+    <EntitySet Name="Product" EntityType="Self.Product" />
+    <EntitySet Name="Restaurant" EntityType="Self.Restaurant" />
+    <AssociationSet Name="FK_Bestelling_Klant" Association="Self.FK_Bestelling_Klant">
+      <End Role="Klant" EntitySet="Klant" />
+      <End Role="Bestelling" EntitySet="Bestelling" />
+    </AssociationSet>
+    <AssociationSet Name="FK_BestellingProduct_Bestelling" Association="Self.FK_BestellingProduct_Bestelling">
+      <End Role="Bestelling" EntitySet="Bestelling" />
+      <End Role="BestellingProduct" EntitySet="BestellingProduct" />
+    </AssociationSet>
+    <AssociationSet Name="FK_BestellingProduct_Product" Association="Self.FK_BestellingProduct_Product">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="BestellingProduct" EntitySet="BestellingProduct" />
+    </AssociationSet>
+    <AssociationSet Name="RestaurantProduct" Association="Self.RestaurantProduct">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="Restaurant" EntitySet="Restaurant" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

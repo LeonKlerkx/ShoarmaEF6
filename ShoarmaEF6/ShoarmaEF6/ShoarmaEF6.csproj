@@ -1,0 +1,322 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D636A373-6A02-47EF-B684-1032B7C97614}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ShoarmaEF6</RootNamespace>
+    <AssemblyName>ShoarmaEF6</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>1</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <CreateDesktopShortcut>true</CreateDesktopShortcut>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>785438292B01D40E033A2201893FC678AF014436</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>ShoarmaEF6_1_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>true</SignManifests>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Entity\Bestelling.cs">
+      <DependentUpon>Shoarma.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\BestellingController.cs" />
+    <Compile Include="Entity\BestellingProduct.cs">
+      <DependentUpon>Shoarma.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\BestellingProductController.cs" />
+    <Compile Include="Entity\Klant.cs">
+      <DependentUpon>Shoarma.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\KlantController.cs" />
+    <Compile Include="Entity\Product.cs">
+      <DependentUpon>Shoarma.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\ProductController.cs" />
+    <Compile Include="Entity\Restaurant.cs">
+      <DependentUpon>Shoarma.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\RestaurantController.cs" />
+    <Compile Include="Entity\RestaurantProduct.cs" />
+    <Compile Include="Entity\RestaurantProductController.cs" />
+    <Compile Include="Entity\Shoarma.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Shoarma.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\Shoarma.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Shoarma.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\Shoarma.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Shoarma.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FrmAddProductAanBestelling.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmAddProductAanBestelling.Designer.cs">
+      <DependentUpon>FrmAddProductAanBestelling.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FrmAddProductAanRestaurant.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmAddProductAanRestaurant.Designer.cs">
+      <DependentUpon>FrmAddProductAanRestaurant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FrmBestellingEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmBestellingEdit.Designer.cs">
+      <DependentUpon>FrmBestellingEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FrmKlantEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmKlantEdit.Designer.cs">
+      <DependentUpon>FrmKlantEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FrmMainWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmMainWindow.Designer.cs">
+      <DependentUpon>FrmMainWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UI\FrmOverviewBestelling.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmOverviewBestelling.Designer.cs">
+      <DependentUpon>FrmOverviewBestelling.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FrmOverviewKlant.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmOverviewKlant.Designer.cs">
+      <DependentUpon>FrmOverviewKlant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FrmOverviewProduct.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmOverviewProduct.Designer.cs">
+      <DependentUpon>FrmOverviewProduct.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FrmOverviewProductPerBestelling.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmOverviewProductPerBestelling.Designer.cs">
+      <DependentUpon>FrmOverviewProductPerBestelling.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FrmOverviewProductPerRestaurant.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmOverviewProductPerRestaurant.Designer.cs">
+      <DependentUpon>FrmOverviewProductPerRestaurant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FrmOverviewRestaurant.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmOverviewRestaurant.Designer.cs">
+      <DependentUpon>FrmOverviewRestaurant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FrmProductEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmProductEdit.Designer.cs">
+      <DependentUpon>FrmProductEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FrmRestaurantEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FrmRestaurantEdit.Designer.cs">
+      <DependentUpon>FrmRestaurantEdit.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="UI\FrmAddProductAanBestelling.resx">
+      <DependentUpon>FrmAddProductAanBestelling.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FrmAddProductAanRestaurant.resx">
+      <DependentUpon>FrmAddProductAanRestaurant.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FrmBestellingEdit.resx">
+      <DependentUpon>FrmBestellingEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FrmKlantEdit.resx">
+      <DependentUpon>FrmKlantEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FrmMainWindow.resx">
+      <DependentUpon>FrmMainWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="UI\FrmOverviewBestelling.resx">
+      <DependentUpon>FrmOverviewBestelling.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FrmOverviewKlant.resx">
+      <DependentUpon>FrmOverviewKlant.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FrmOverviewProduct.resx">
+      <DependentUpon>FrmOverviewProduct.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FrmOverviewProductPerBestelling.resx">
+      <DependentUpon>FrmOverviewProductPerBestelling.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FrmOverviewProductPerRestaurant.resx">
+      <DependentUpon>FrmOverviewProductPerRestaurant.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FrmOverviewRestaurant.resx">
+      <DependentUpon>FrmOverviewRestaurant.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FrmProductEdit.resx">
+      <DependentUpon>FrmProductEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FrmRestaurantEdit.resx">
+      <DependentUpon>FrmRestaurantEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EntityDeploy Include="Entity\Shoarma.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Shoarma.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Entity\Shoarma.edmx.diagram">
+      <DependentUpon>Shoarma.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\app.manifest" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="ShoarmaEF6_1_TemporaryKey.pfx" />
+    <None Include="ShoarmaEF6_TemporaryKey.pfx" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Entity\Achtergrondinformatie over Entity\WerkenMetEenKoppeltabel.txt" />
+    <Content Include="Entity\Shoarma.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Shoarma.edmx</DependentUpon>
+      <LastGenOutput>Shoarma.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Entity\Shoarma.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Shoarma.edmx</DependentUpon>
+      <LastGenOutput>Shoarma.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+</Project>

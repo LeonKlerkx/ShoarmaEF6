@@ -1,0 +1,12 @@
+Op de volgende webpagina wordt uitgelegd hoe je een join met een where in een lambda expression kunt maken.
+Het eerste antwoord met het hoogste score (1225):
+https://stackoverflow.com/questions/2767709/join-where-with-linq-and-lambda
+
+Op de volgende webpagina staat de syntax en voorbeelden van LINQ en lambda expressions.
+Onder andere de where, de select en de join.
+Op deze pagina staan twee manieren:
+1. from
+   where
+   select
+2. item.where(x => x.id == 1).
+https://www.c-sharpcorner.com/UploadFile/babu_2082/linq-operators-and-lambda-expression-syntax-examples/

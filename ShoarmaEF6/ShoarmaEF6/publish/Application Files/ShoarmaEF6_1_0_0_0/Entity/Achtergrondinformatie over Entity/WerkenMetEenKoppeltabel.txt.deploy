@@ -1,0 +1,10 @@
+﻿In dit bestand wordt uitgelegd hoe je gegevens in een koppeltabel kunt toevoegen, uitlezen, wijzigen en kunt verwijderen.
+
+De volgende webpagina heb ik gevonden waarbij het wordt uitgelegd hoe je dit moet doen.
+Hier staan twee voorbeelden van hoe je een insert moet doen.
+Het eerste voorbeeld gaat vanuit dat er nog géén data in de twee tabellen staan. Dit voorbeeld heb ik niet gebruikt.
+Het tweede voorbeeld laat zien hoe je een record toevoegd waarbij de gegevens wel in beide tabellen staan. Het voorbeeld begint bij de tekst: 'Second case,...'.
+
+Op de webpagina staan ook voorbeelden en uitleg hoe je de gegevens uit de koppeltabel kunt uitlezen, verwijderen en eventueel hoe je kunt wijzigen.
+
+De webpagina is op de volgende URL te vinden: https://www.codeproject.com/Tips/893609/CRUD-Many-to-Many-Entity-Framework
